@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Predictor</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            color: white;
+            text-align: center;
+            padding-top: 50px;
+        }
+
+        .container {
+            background: white;
+            color: black;
+            width: 300px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+        }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5a67d8;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        .result {
+            margin-top: 15px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🎓 Student Performance Predictor</h1>
+
+    <div class="container">
+        <h2>Enter Details</h2>
+
+        <form action="/predict" method="post">
+            <input type="number" name="studytime" placeholder="Study Time (1-4)" required>
+            <input type="number" name="failures" placeholder="Failures" required>
+            <input type="number" name="absences" placeholder="Absences" required>
+            <input type="number" name="G1" placeholder="G1 Marks" required>
+            <input type="number" name="G2" placeholder="G2 Marks" required>
+
+            <button type="submit">Predict</button>
+        </form>
+
+        <div class="result">
+            {{ prediction_text }}
+        </div>
+    </div>
+
+</body>
+</html>
